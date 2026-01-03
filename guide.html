@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Pronunciation Guide for Urdu Speakers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --light-green: #E8F5E9;
+            --primary-blue: #2196F3;
+            --light-blue: #E3F2FD;
+            --text-dark: #333333;
+            --text-medium: #555555;
+            --text-light: #777777;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --border-radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+            padding: 24px 16px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            text-align: center;
+            margin-bottom: 32px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        h1 {
+            color: var(--text-dark);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: var(--primary-blue);
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        
+        .subtitle-urdu {
+            color: var(--primary-green);
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 4px;
+            direction: rtl;
+        }
+        
+        /* Intro Section */
+        .intro-section {
+            background-color: var(--light-green);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 32px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .intro-title {
+            color: var(--primary-green);
+            font-size: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .intro-title i {
+            margin-right: 10px;
+        }
+        
+        .intro-text {
+            color: var(--text-medium);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .urdu-helper {
+            background-color: white;
+            padding: 14px;
+            border-radius: 12px;
+            border-right: 4px solid var(--primary-green);
+            font-size: 17px;
+            color: var(--text-dark);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.7;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 22px;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            background-color: var(--light-blue);
+            padding: 8px;
+            border-radius: 50%;
+        }
+        
+        /* Card Styles */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary-green);
+        }
+        
+        .card.blue-top {
+            border-top-color: var(--primary-blue);
+        }
+        
+        .card-title {
+            color: var(--primary-green);
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card.blue-top .card-title {
+            color: var(--primary-blue);
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* Vowel Item */
+        .vowel-item {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .vowel-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .vowel-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+        
+        /* Word Item */
+        .word-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+        }
+        
+        .word-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .word-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .word {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .pronunciation {
+            font-size: 18px;
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .urdu-help {
+            background-color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 17px;
+            color: var(--text-dark);
+            direction: rtl;
+            text-align: right;
+            border-right: 3px solid var(--primary-green);
+        }
+        
+        .sound-icon {
+            color: var(--text-light);
+            font-size: 18px;
+        }
+        
+        /* Confusing Words */
+        .confusing-pair {
+            background-color: #f9f9f9;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .confusing-pair:last-child {
+            margin-bottom: 0;
+        }
+        
+        .pair-title {
+            color: var(--text-dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .warning-note {
+            background-color: #FFF3E0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #FF9800;
+            margin-top: 12px;
+            font-size: 15px;
+            color: var(--text-medium);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #f5f5f5;
+            padding: 24px 16px;
+            margin-top: 40px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-nav a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        .footer-nav a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 20px;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .vowels-section .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .vowels-section .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>English Pronunciation Guide</h1>
+            <div class="subtitle">Learn how to read English words correctly</div>
+            <div class="subtitle-urdu">انگلش الفاظ صحیح طریقے سے پڑھنا سیکھیں</div>
+        </header>
+        
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <div class="intro-title">
+                <i class="fas fa-info-circle"></i> About This Guide
+            </div>
+            <p class="intro-text">
+                This guide helps Urdu speakers learn English pronunciation. We show you how to say English words using simple sound explanations. 
+                Practice regularly to improve your speaking skills.
+            </p>
+            <div class="urdu-helper">
+                یہ گائیڈ اردو بولنے والوں کو انگلش تلفظ سیکھنے میں مدد کرتی ہے۔ ہم آپ کو دکھاتے ہیں کہ انگلش الفاظ کو سادہ آواز کی وضاحت کے ساتھ کیسے کہیں۔ باقاعدہ مشق کرکے اپنی بولنے کی مہارت بہتر بنائیں۔
+            </div>
+        </section>
+        
+        <!-- Vowels Pronunciation Section -->
+        <section class="vowels-section">
+            <h2 class="section-title">
+                <i class="fas fa-volume-up"></i> Vowels Pronunciation
+            </h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-vowels"></i> Basic Vowel Sounds
+                    </div>
+                    
+                    <div class="vowel-item">
+                        <span class="vowel-letter">A</span>
+                        <span class="sound-explanation">Sounds like "aa" in Urdu "آم"</span>
+                        <div class="example-word">
+                            <strong>Example:</strong> Apple → A-pal 
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="vowel-item">
+                        <span class="vowel-letter">E</span>
+                        <span class="sound-explanation">Sounds like "e" in Urdu "ایک"</span>
+                        <div class="example-word">
+                            <strong>Example:</strong> Egg → Eg 
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="vowel-item">
+                        <span class="vowel-letter">I</span>
+                        <span class="sound-explanation">Sounds like "ai" in Urdu "آئینہ"</span>
+                        <div class="example-word">
+                            <strong>Example:</strong> Ice → Ais 
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="vowel-item">
+                        <span class="vowel-letter">O</span>
+                        <span class="sound-explanation">Sounds like "o" in Urdu "اوم"</span>
+                        <div class="example-word">
+                            <strong>Example:</strong> Orange → O-renj 
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="vowel-item">
+                        <span class="vowel-letter">U</span>
+                        <span class="sound-explanation">Sounds like "u" in Urdu "اُلو"</span>
+                        <div class="example-word">
+                            <strong>Example:</strong> Umbrella → Am-bre-la 
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Common Words Pronunciation Section -->
+        <section>
+            <h2 class="section-title">
+                <i class="fas fa-language"></i> Common Words Pronunciation
+            </h2>
+            
+            <div class="cards-container">
+                <div class="card blue-top">
+                    <div class="card-title">
+                        <i class="fas fa-home"></i> Daily Use Words
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Water</span>
+                            <span class="pronunciation">Wa-ter</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">پانی - واٹر</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Hello</span>
+                            <span class="pronunciation">He-lo</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">ہیلو - ہیلو</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Thank You</span>
+                            <span class="pronunciation">Thank Yu</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">شکریہ - تھینک یو</div>
+                    </div>
+                </div>
+                
+                <div class="card blue-top">
+                    <div class="card-title">
+                        <i class="fas fa-utensils"></i> Food Words
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Bread</span>
+                            <span class="pronunciation">Bred</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">روٹی - بریڈ</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Milk</span>
+                            <span class="pronunciation">Milk</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">دودھ - ملک</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Tea</span>
+                            <span class="pronunciation">Tee</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">چائے - ٹی</div>
+                    </div>
+                </div>
+                
+                <div class="card blue-top">
+                    <div class="card-title">
+                        <i class="fas fa-users"></i> Family Words
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Mother</span>
+                            <span class="pronunciation">Ma-ther</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">ماں - مدر</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Father</span>
+                            <span class="pronunciation">Fa-ther</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">باپ - فادر</div>
+                    </div>
+                    
+                    <div class="word-item">
+                        <div class="word-row">
+                            <span class="word">Brother</span>
+                            <span class="pronunciation">Bra-ther</span>
+                            <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                        </div>
+                        <div class="urdu-help">بھائی - برادر</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Confusing Words Section -->
+        <section>
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-triangle"></i> Confusing Words
+            </h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-exchange-alt"></i> Similar Looking Words
+                    </div>
+                    
+                    <div class="confusing-pair">
+                        <div class="pair-title">Ship vs Sheep</div>
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Ship</span>
+                                <span class="pronunciation">Ship</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">جہاز - شپ</div>
+                        </div>
+                        
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Sheep</span>
+                                <span class="pronunciation">Sheep</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">بھیڑ - شیپ</div>
+                        </div>
+                        
+                        <div class="warning-note">
+                            <strong>Difference:</strong> "Ship" has a short "i" sound, while "Sheep" has a long "ee" sound. In Urdu, "شپ" vs "شیپ".
+                        </div>
+                    </div>
+                    
+                    <div class="confusing-pair">
+                        <div class="pair-title">Full vs Fool</div>
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Full</span>
+                                <span class="pronunciation">Fool</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">بھرا ہوا - فل</div>
+                        </div>
+                        
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Fool</span>
+                                <span class="pronunciation">Fool</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">بیوقوف - فل</div>
+                        </div>
+                        
+                        <div class="warning-note">
+                            <strong>Difference:</strong> "Full" has a short "u" sound like in Urdu "فل"، while "Fool" has a long "oo" sound like in Urdu "فول".
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-spell-check"></i> Pronunciation Tips
+                    </div>
+                    
+                    <div class="confusing-pair">
+                        <div class="pair-title">Silent Letters Rule</div>
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Knife</span>
+                                <span class="pronunciation">Nife</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">چھری - نائف</div>
+                            <div style="margin-top: 8px; color: var(--primary-blue); font-size: 14px;">
+                                <i class="fas fa-lightbulb"></i> The "K" is silent
+                            </div>
+                        </div>
+                        
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Comb</span>
+                                <span class="pronunciation">Koam</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">کنگھی - کوم</div>
+                            <div style="margin-top: 8px; color: var(--primary-blue); font-size: 14px;">
+                                <i class="fas fa-lightbulb"></i> The "b" is silent
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="confusing-pair">
+                        <div class="pair-title">Same Spelling, Different Sound</div>
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Read (Present)</span>
+                                <span class="pronunciation">Reed</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">پڑھنا - ریڈ</div>
+                        </div>
+                        
+                        <div class="word-item">
+                            <div class="word-row">
+                                <span class="word">Read (Past)</span>
+                                <span class="pronunciation">Red</span>
+                                <span class="sound-icon"><i class="fas fa-volume-up"></i></span>
+                            </div>
+                            <div class="urdu-help">پڑھا - ریڈ</div>
+                        </div>
+                        
+                        <div class="warning-note">
+                            <strong>Remember:</strong> Same spelling but different pronunciation based on tense. Present tense sounds like "Reed", past tense sounds like "Red".
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-nav">
+                <a href="#">Home</a>
+                <a href="#">Lessons</a>
+                <a href="#">Practice</a>
+                <a href="#">Vocabulary</a>
+                <a href="#">Grammar</a>
+                <a href="#">About Us</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 English Pronunciation Guide. All rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

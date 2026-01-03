@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy English Sentences</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fbfd;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            color: #2a5bd7;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        
+        .urdu-subtitle {
+            color: #2a5bd7;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            direction: rtl;
+        }
+        
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .tab {
+            padding: 14px 28px;
+            background-color: #f0f5ff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2a5bd7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            background-color: #e1ebff;
+        }
+        
+        .tab.active {
+            background-color: #2a5bd7;
+            color: white;
+        }
+        
+        /* Sentence Cards */
+        .sentence-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        @media (min-width: 768px) {
+            .sentence-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .sentence-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 100, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 100, 0.1);
+        }
+        
+        .english-sentence {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2a5bd7;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .pronunciation {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eaeaea;
+        }
+        
+        .urdu-translation {
+            font-size: 1.4rem;
+            color: #1a7c3a;
+            margin-bottom: 15px;
+            direction: rtl;
+            line-height: 1.5;
+        }
+        
+        .explanation {
+            font-size: 1.1rem;
+            color: #555;
+            background-color: #f9fbfd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2a5bd7;
+        }
+        
+        /* Next Button */
+        .next-button-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .next-btn {
+            background-color: #2a5bd7;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(42, 91, 215, 0.2);
+        }
+        
+        .next-btn:hover {
+            background-color: #1e4ab5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 91, 215, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2a5bd7;
+            color: white;
+            padding: 40px 20px;
+            border-radius: 16px 16px 0 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        /* Section Headings */
+        .section-heading {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #2a5bd7;
+            margin: 40px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #eaeefa;
+        }
+        
+        /* Hidden class for filtering */
+        .hidden {
+            display: none;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .urdu-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .english-sentence {
+                font-size: 1.6rem;
+            }
+            
+            .tab {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="page-title">Easy English Sentences</h1>
+            <p class="subtitle">Practice simple sentences for daily use</p>
+            <p class="urdu-subtitle">روزمرہ استعمال کی آسان انگلش جملے</p>
+        </header>
+        
+        <div class="category-tabs">
+            <button class="tab active" data-category="all">All Sentences</button>
+            <button class="tab" data-category="daily">Daily Use</button>
+            <button class="tab" data-category="student">Student Life</button>
+            <button class="tab" data-category="work">Work / Office Basics</button>
+        </div>
+        
+        <h2 class="section-heading" id="daily-heading">Daily Use Sentences</h2>
+        <div class="sentence-cards">
+            <!-- Daily Use Sentences -->
+            <div class="card" data-category="daily">
+                <div class="english-sentence">How are you?</div>
+                <div class="pronunciation">Hau aaar yoo?</div>
+                <div class="urdu-translation">آپ کیسے ہیں؟</div>
+                <div class="explanation">A common greeting to ask about someone's well-being.</div>
+            </div>
+            
+            <div class="card" data-category="daily">
+                <div class="english-sentence">What is your name?</div>
+                <div class="pronunciation">Waat iz yoor naym?</div>
+                <div class="urdu-translation">آپ کا نام کیا ہے؟</div>
+                <div class="explanation">Use this to ask someone's name when you meet them.</div>
+            </div>
+            
+            <div class="card" data-category="daily">
+                <div class="english-sentence">I am happy today.</div>
+                <div class="pronunciation">Ai am ha-pee tu-day.</div>
+                <div class="urdu-translation">میں آج خوش ہوں۔</div>
+                <div class="explanation">This sentence tells about your feeling of happiness.</div>
+            </div>
+            
+            <div class="card" data-category="daily">
+                <div class="english-sentence">Thank you very much.</div>
+                <div class="pronunciation">Thank yoo ve-ree mach.</div>
+                <div class="urdu-translation">آپ کا بہت بہت شکریہ۔</div>
+                <div class="explanation">A polite way to express gratitude for something.</div>
+            </div>
+            
+            <div class="card" data-category="daily">
+                <div class="english-sentence">Where is the market?</div>
+                <div class="pronunciation">Whear iz da mar-ket?</div>
+                <div class="urdu-translation">مارکیٹ کہاں ہے؟</div>
+                <div class="explanation">Use this to ask for directions to a market.</div>
+            </div>
+            
+            <div class="card" data-category="daily">
+                <div class="english-sentence">I need some water.</div>
+                <div class="pronunciation">Ai need sum waa-ter.</div>
+                <div class="urdu-translation">مجھے تھوڑا پانی چاہیے۔</div>
+                <div class="explanation">Use this when you want to drink water.</div>
+            </div>
+            
+            <!-- Student Life Sentences -->
+            <div class="card" data-category="student">
+                <div class="english-sentence">May I come in?</div>
+                <div class="pronunciation">May Ai kam in?</div>
+                <div class="urdu-translation">کیا میں اندر آ سکتا ہوں؟</div>
+                <div class="explanation">A polite way to ask for permission to enter a room.</div>
+            </div>
+            
+            <div class="card" data-category="student">
+                <div class="english-sentence">I don't understand.</div>
+                <div class="pronunciation">Ai dount an-der-stand.</div>
+                <div class="urdu-translation">مجھے سمجھ نہیں آیا۔</div>
+                <div class="explanation">Use this when you don't understand something.</div>
+            </div>
+            
+            <div class="card" data-category="student">
+                <div class="english-sentence">Please explain again.</div>
+                <div class="pronunciation">Pleeze ex-playn a-gen.</div>
+                <div class="urdu-translation">براہ کرم دوبارہ سمجھائیں۔</div>
+                <div class="explanation">A polite request to repeat an explanation.</div>
+            </div>
+            
+            <div class="card" data-category="student">
+                <div class="english-sentence">What is the homework?</div>
+                <div class="pronunciation">Waat iz da home-wurk?</div>
+                <div class="urdu-translation">ہوم ورک کیا ہے؟</div>
+                <div class="explanation">Use this to ask about homework assignment.</div>
+            </div>
+            
+            <div class="card" data-category="student">
+                <div class="english-sentence">Can I borrow your pen?</div>
+                <div class="pronunciation">Kan Ai bor-ro yoor pen?</div>
+                <div class="urdu-translation">کیا میں آپ کی قلم لے سکتا ہوں؟</div>
+                <div class="explanation">A polite way to ask for a pen temporarily.</div>
+            </div>
+            
+            <div class="card" data-category="student">
+                <div class="english-sentence">I have completed my work.</div>
+                <div class="pronunciation">Ai hav kam-plee-ted mai wurk.</div>
+                <div class="urdu-translation">میں نے اپنا کام مکمل کر لیا ہے۔</div>
+                <div class="explanation">Use this to tell that you finished your task.</div>
+            </div>
+            
+            <!-- Work/Office Sentences -->
+            <div class="card" data-category="work">
+                <div class="english-sentence">Good morning everyone.</div>
+                <div class="pronunciation">Good mor-ning ev-ree-wun.</div>
+                <div class="urdu-translation">سب کو صبح بخیر۔</div>
+                <div class="explanation">A polite greeting to use in the morning at work.</div>
+            </div>
+            
+            <div class="card" data-category="work">
+                <div class="english-sentence">I will finish it soon.</div>
+                <div class="pronunciation">Ai wil fi-nish it soon.</div>
+                <div class="urdu-translation">میں اسے جلد ختم کر دوں گا۔</div>
+                <div class="explanation">Use this to tell that you will complete a task quickly.</div>
+            </div>
+            
+            <div class="card" data-category="work">
+                <div class="english-sentence">Can you help me please?</div>
+                <div class="pronunciation">Kan yoo help mee pleez?</div>
+                <div class="urdu-translation">کیا آپ میری مدد کر سکتے ہیں؟</div>
+                <div class="explanation">A polite way to ask for assistance at work.</div>
+            </div>
+            
+            <div class="card" data-category="work">
+                <div class="english-sentence">Let's have a meeting.</div>
+                <div class="pronunciation">Lets hav a mee-ting.</div>
+                <div class="urdu-translation">چلو ایک میٹنگ کرتے ہیں۔</div>
+                <div class="explanation">Use this to suggest having a meeting with colleagues.</div>
+            </div>
+            
+            <div class="card" data-category="work">
+                <div class="english-sentence">I need more time.</div>
+                <div class="pronunciation">Ai need mor taaim.</div>
+                <div class="urdu-translation">مجھے مزید وقت چاہیے۔</div>
+                <div class="explanation">Use this when you require additional time for a task.</div>
+            </div>
+            
+            <div class="card" data-category="work">
+                <div class="english-sentence">The report is ready.</div>
+                <div class="pronunciation">Da ri-port iz re-dee.</div>
+                <div class="urdu-translation">رپورٹ تیار ہے۔</div>
+                <div class="explanation">Use this to inform that a report is completed.</div>
+            </div>
+        </div>
+        
+        <div class="next-button-container">
+            <button class="next-btn" id="nextSentenceBtn">
+                Next Sentence <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Lessons</a>
+                    <a href="#">Practice</a>
+                    <a href="#">Vocabulary</a>
+                    <a href="#">Grammar</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="copyright">
+                    <p>© 2023 Easy English Learning App. All rights reserved.</p>
+                    <p>Designed for Urdu-speaking beginners to learn English easily.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                const allCards = document.querySelectorAll('.card');
+                const dailyHeading = document.getElementById('daily-heading');
+                
+                // Update section heading based on category
+                if (category === 'daily') {
+                    dailyHeading.textContent = 'Daily Use Sentences';
+                } else if (category === 'student') {
+                    dailyHeading.textContent = 'Student Life Sentences';
+                } else if (category === 'work') {
+                    dailyHeading.textContent = 'Work / Office Basics Sentences';
+                } else {
+                    dailyHeading.textContent = 'All English Sentences';
+                }
+                
+                // Show/hide cards based on category
+                allCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Next Sentence button functionality
+        document.getElementById('nextSentenceBtn').addEventListener('click', function() {
+            const activeTab = document.querySelector('.tab.active');
+            const category = activeTab.getAttribute('data-category');
+            
+            // Get visible cards based on active category
+            let visibleCards;
+            if (category === 'all') {
+                visibleCards = document.querySelectorAll('.card:not(.hidden)');
+            } else {
+                visibleCards = document.querySelectorAll(`.card[data-category="${category}"]:not(.hidden)`);
+            }
+            
+            if (visibleCards.length === 0) return;
+            
+            // Hide all cards first
+            visibleCards.forEach(card => card.classList.add('hidden'));
+            
+            // Randomly select and show one card
+            const randomIndex = Math.floor(Math.random() * visibleCards.length);
+            visibleCards[randomIndex].classList.remove('hidden');
+            
+            // Scroll to the shown card
+            visibleCards[randomIndex].scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+            
+            // Change button text temporarily
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check"></i> New Sentence Selected';
+            this.style.backgroundColor = '#1a7c3a';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.backgroundColor = '';
+            }, 1500);
+        });
+        
+        // Initialize with all cards visible
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make sure all cards are visible initially
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - English Learning App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid #eaeaea;
+            background-color: #fff;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c8cff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        /* Main Content Styles */
+        .page-title {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #2c8cff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .page-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            padding: 50px 0;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section h2 {
+            color: #2c8cff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h2 i {
+            font-size: 1.5rem;
+        }
+        
+        .section p {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 15px;
+        }
+        
+        .section ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section li {
+            margin-bottom: 10px;
+            color: #444;
+        }
+        
+        .highlight-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #2c8cff;
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            background-color: #f8fafc;
+            padding: 40px 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .contact-section h2 {
+            color: #2c8cff;
+            margin-bottom: 20px;
+        }
+        
+        .contact-email {
+            display: inline-block;
+            background-color: #2c8cff;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-email:hover {
+            background-color: #1a7de8;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #f8fafc;
+            padding: 50px 0 30px;
+            margin-top: 40px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c8cff;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #2c8cff;
+        }
+        
+        .copyright {
+            color: #777;
+            font-size: 0.9rem;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            width: 100%;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-title p {
+                font-size: 1rem;
+            }
+            
+            .contact-email {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-language"></i>
+                EnglishForUrduSpeakers
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Title -->
+        <section class="page-title">
+            <h1>About Us</h1>
+            <p>Learn about our mission to make English learning accessible and effective for Urdu-speaking beginners</p>
+        </section>
+        
+        <!-- Introduction Section -->
+        <section class="content-section">
+            <div class="section">
+                <h2><i class="fas fa-info-circle"></i> Introduction</h2>
+                <p>Welcome to our English learning platform, designed specifically for Urdu-speaking beginners. We understand the challenges faced by Urdu speakers when starting to learn English, and we've created an app that makes this journey simple, structured, and effective.</p>
+                <p>Our goal is to help beginners learn English step by step, focusing on practical vocabulary, everyday sentences, and clear pronunciation. We believe that anyone can learn English with the right guidance and approach.</p>
+            </div>
+            
+            <!-- Mission Section -->
+            <div class="section">
+                <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+                <p>Our mission is to make English learning accessible to every Urdu speaker who wants to learn the language from scratch or improve their basic skills.</p>
+                <ul>
+                    <li>Help users learn basic English through a structured, step-by-step approach</li>
+                    <li>Focus on daily-use words, sentences, and proper pronunciation</li>
+                    <li>Provide clear explanations without confusing technical jargon</li>
+                    <li>Build confidence in using English for everyday situations</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><strong>Our Promise:</strong> We provide honest, gradual learning that builds real skills over time. We don't make false claims like "become fluent in 7 days" because we believe in sustainable, effective learning.</p>
+                </div>
+            </div>
+            
+            <!-- Who Can Use Section -->
+            <div class="section">
+                <h2><i class="fas fa-users"></i> Who Can Use This App</h2>
+                <p>Our app is designed for a wide range of learners who want to start or improve their English journey:</p>
+                <ul>
+                    <li><strong>Students:</strong> School and college students who need to improve their English for academic purposes</li>
+                    <li><strong>Beginners:</strong> Those starting from scratch with little to no knowledge of English</li>
+                    <li><strong>Self-learners:</strong> Individuals who want to learn English at their own pace</li>
+                    <li><strong>Professionals:</strong> People who need basic English for work or daily communication</li>
+                </ul>
+                <p>No matter your age or background, if you want to learn English with Urdu support, this app is for you.</p>
+            </div>
+            
+            <!-- Why This App Section -->
+            <div class="section">
+                <h2><i class="fas fa-star"></i> Why This App</h2>
+                <p>There are many English learning resources available, but our app is specifically designed with Urdu-speaking beginners in mind:</p>
+                <ul>
+                    <li><strong>Beginner-Friendly:</strong> Content starts from absolute basics and progresses gradually</li>
+                    <li><strong>Urdu Support:</strong> All explanations and instructions are available in Urdu for better understanding</li>
+                    <li><strong>Simple Explanations:</strong> Complex grammar rules are explained in easy-to-understand language</li>
+                    <li><strong>Free Learning:</strong> High-quality content available at no cost</li>
+                    <li><strong>Practical Focus:</strong> Learn vocabulary and sentences you'll actually use in daily life</li>
+                    <li><strong>Pronunciation Guide:</strong> Audio examples to help you speak correctly from the beginning</li>
+                </ul>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2><i class="fas fa-envelope"></i> Contact Information</h2>
+                <p>We value your feedback and are here to help with any questions or concerns you may have about our app.</p>
+                <p>You can reach our support team at:</p>
+                <a href="mailto:support@englishforurduspeakers.com" class="contact-email">
+                    <i class="fas fa-envelope"></i> support@englishforurduspeakers.com
+                </a>
+                <p style="margin-top: 20px;">We typically respond within 24-48 hours.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-language"></i>
+                EnglishForUrduSpeakers
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">Lessons</a>
+                <a href="#">Vocabulary</a>
+                <a href="#">Pronunciation</a>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 EnglishForUrduSpeakers. All rights reserved. Designed for Urdu-speaking English learners.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle email click
+        document.querySelector('.contact-email').addEventListener('click', function(e) {
+            // In a real app, this might trigger a contact form or email client
+            console.log('Contact email clicked');
+        });
+        
+        // Mobile menu toggle (simplified for this example)
+        console.log('About Us page loaded successfully');
+    </script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily English Words - Learn English for Urdu Speakers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #3498db;
+            --light-blue: #e8f4fc;
+            --dark-blue: #2980b9;
+            --light-gray: #f5f7fa;
+            --medium-gray: #e0e6ed;
+            --dark-gray: #6c757d;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --card-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        /* Top Section */
+        .top-section {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        
+        .subtitle-urdu {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+            direction: rtl;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+        }
+        
+        /* Word Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .word-card {
+            background-color: white;
+            border-radius: var(--card-radius);
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .word-of-the-day {
+            border: 2px solid var(--primary-blue);
+            position: relative;
+        }
+        
+        .word-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .english-word {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .pronunciation {
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .meaning-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--medium-gray);
+        }
+        
+        .section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .urdu-meaning {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            direction: rtl;
+        }
+        
+        .simple-meaning {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .example {
+            font-style: italic;
+            color: var(--text-light);
+            padding: 12px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin: 40px 0 60px;
+        }
+        
+        .load-more-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        .load-more-btn:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .subtitle-urdu {
+                font-size: 1.2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .english-word {
+                font-size: 1.8rem;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .word-card {
+                padding: 20px;
+            }
+            
+            .search-bar {
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Learn English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Top Section -->
+        <section class="top-section">
+            <div class="container">
+                <h1 class="page-title">Daily English Words</h1>
+                <p class="subtitle">Learn new English words every day</p>
+                <p class="subtitle-urdu">روزانہ نئے انگلش الفاظ سیکھیں</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search for English words or Urdu meanings...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Word Cards Section -->
+        <section class="words-section">
+            <div class="container">
+                <div class="cards-container">
+                    <!-- Word of the Day Card -->
+                    <div class="word-card word-of-the-day">
+                        <div class="word-badge">
+                            <i class="fas fa-star"></i> Word of the Day
+                        </div>
+                        <div class="word-header">
+                            <h2 class="english-word">Learn</h2>
+                        </div>
+                        <div class="pronunciation">Larn</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">سیکھنا</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">To get knowledge or skill</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">I want to learn English to talk with people from different countries.</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Regular Word Cards -->
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">Apple</h2>
+                        </div>
+                        <div class="pronunciation">Ap-pul</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">سیب</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">A round fruit with red, yellow, or green skin</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">I eat one apple every morning for breakfast.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">Water</h2>
+                        </div>
+                        <div class="pronunciation">Waw-ter</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">پانی</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">Clear liquid that we drink and use for washing</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">Please give me a glass of cold water.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">House</h2>
+                        </div>
+                        <div class="pronunciation">How-s</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">گھر</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">A building where people live</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">My house has three rooms and a kitchen.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">Book</h2>
+                        </div>
+                        <div class="pronunciation">Bʊk</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">کتاب</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">Pages with writing that you read</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">I read one book every month to improve my English.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">Friend</h2>
+                        </div>
+                        <div class="pronunciation">Frend</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">دوست</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">A person you like and spend time with</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">My best friend helps me learn new words in English.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-header">
+                            <h2 class="english-word">Teacher</h2>
+                        </div>
+                        <div class="pronunciation">Tee-cher</div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Urdu Meaning</div>
+                            <div class="urdu-meaning">استاد</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Simple Meaning</div>
+                            <div class="simple-meaning">A person who helps others learn</div>
+                        </div>
+                        
+                        <div class="meaning-section">
+                            <div class="section-title">Example Sentence</div>
+                            <div class="example">Our English teacher explains words very clearly.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button class="load-more-btn">
+                        <i class="fas fa-plus"></i> Load More Words
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Learn English</h3>
+                    <p>Beginner-friendly English learning platform for Urdu speakers. Master basic vocabulary and everyday conversations.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Daily Words</a></li>
+                        <li><a href="#">Basic Grammar</a></li>
+                        <li><a href="#">Conversations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Learning Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Vocabulary Lists</a></li>
+                        <li><a href="#">Pronunciation Guide</a></li>
+                        <li><a href="#">Practice Exercises</a></li>
+                        <li><a href="#">Progress Tracker</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Daily English Words. All rights reserved. Designed for Urdu-speaking beginners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple search functionality
+        document.querySelector('.search-bar').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const wordCards = document.querySelectorAll('.word-card');
+            
+            wordCards.forEach(card => {
+                const englishWord = card.querySelector('.english-word').textContent.toLowerCase();
+                const urduMeaning = card.querySelector('.urdu-meaning').textContent;
+                const simpleMeaning = card.querySelector('.simple-meaning').textContent.toLowerCase();
+                
+                if (englishWord.includes(searchTerm) || 
+                    urduMeaning.includes(searchTerm) || 
+                    simpleMeaning.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Load more button functionality
+        document.querySelector('.load-more-btn').addEventListener('click', function() {
+            // In a real app, this would fetch more data from a server
+            // For this example, we'll show an alert
+            alert('More words will be loaded in a real application! This demo shows 7 sample words.');
+            
+            // You would typically have an array of words and append more cards here
+            // Example: loadMoreWords();
+        });
+        
+        // Highlight the word of the day card
+        const wordOfTheDayCard = document.querySelector('.word-of-the-day');
+        wordOfTheDayCard.addEventListener('click', function() {
+            this.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
